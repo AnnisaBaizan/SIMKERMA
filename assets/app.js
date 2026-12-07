@@ -53,6 +53,13 @@
     { k: 'input', label: '<i class="fa-solid fa-plus"></i> Input', href: 'form.html' },
     { k: 'pengaturan', label: '<i class="fa-solid fa-gear"></i>', href: 'pengaturan.html' }
   ];
+  // Lambang (fallback) bernuansa Kemenkes bila logo.png belum dipasang di root proyek.
+  S._logoSVG = function () {
+    return '<svg viewBox="0 0 48 48" aria-label="Si Tanjak">' +
+      '<circle cx="24" cy="24" r="21" fill="#0a7c42"/>' +
+      '<path d="M20 9.5h8v10.5h10.5v8H28V38.5h-8V28H9.5v-8H20z" fill="#fff"/>' +
+      '<circle cx="24" cy="24" r="3.3" fill="#d9a40a"/></svg>';
+  };
   S.header = function (active, opts) {
     opts = opts || {};
     var host = document.getElementById('appbar');
@@ -62,9 +69,11 @@
     }).join('');
     host.innerHTML =
       '<div class="wrap bar">' +
-      '<div class="brand"><span class="logo">S</span><div>' +
-      '<div class="btitle">' + (opts.title || 'SIMKERMA') + '</div>' +
-      '<div class="bsub" id="appsub">' + (opts.subtitle || 'Monitoring Masa Berlaku Kerja Sama') + '</div>' +
+      '<div class="brand">' +
+      '<span class="logo"><img src="logo.png" alt="Logo Kemenkes" ' +
+      'onerror="this.parentNode.innerHTML=SIMKERMA._logoSVG()"></span><div>' +
+      '<div class="btitle">' + (opts.title || 'Si Tanjak') + '</div>' +
+      '<div class="bsub" id="appsub">' + (opts.subtitle || 'Sistem Informasi Pemantauan Jejaring Kerja Sama') + '</div>' +
       '</div></div>' +
       '<nav class="nav">' + links + '</nav>' +
       '<div class="actions" id="page-actions"></div>' +
@@ -276,8 +285,8 @@
       var ov = document.createElement('div'); ov.id = 'survOverlay';
       ov.innerHTML = '<div class="surv-modal">' +
         '<div class="surv-ic">⭐</div>' +
-        '<h2>Penilaian Tahunan SIMKERMA</h2>' +
-        '<p>Tahun ini hampir berakhir. Mohon luangkan 5–10 menit untuk menilai aplikasi SIMKERMA — ' +
+        '<h2>Penilaian Tahunan Si Tanjak</h2>' +
+        '<p>Tahun ini hampir berakhir. Mohon luangkan 5–10 menit untuk menilai aplikasi Si Tanjak — ' +
         'hasilnya menjadi bahan laporan tahunan &amp; arah pengembangan.</p>' +
         '<div class="surv-act">' +
         '<a class="btn primary" id="survGo" href="' + RATING_URL + '" target="_blank" rel="noopener">📝 Isi Survey Sekarang</a>' +
@@ -298,6 +307,22 @@
       else alert('Kata sandi salah.');
     }
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { S.aduan.mount(); });
-  else S.aduan.mount();
+  // ---- Footer berbranding Si Tanjak (self-inject, semua halaman) ----
+  S.footer = function () {
+    if (document.getElementById('sitanjakFoot')) return;
+    var f = document.createElement('footer');
+    f.id = 'sitanjakFoot';
+    f.innerHTML =
+      '<div class="foot-brand">' +
+      '<span class="foot-logo"><img src="logo.png" alt="Logo Poltekkes Kemenkes Palembang" ' +
+      'onerror="this.parentNode.innerHTML=SIMKERMA._logoSVG()"></span>' +
+      '<b>Si Tanjak</b> — Sistem Informasi Pemantauan Jejaring Kerja Sama' +
+      '</div>' +
+      '<div class="foot-sub">Poltekkes Kemenkes Palembang · © ' + new Date().getFullYear() +
+      ' · e-sitanjak.poltekkespalembang.ac.id</div>';
+    document.body.appendChild(f);
+  };
+  function _boot() { S.aduan.mount(); S.footer(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _boot);
+  else _boot();
 })();

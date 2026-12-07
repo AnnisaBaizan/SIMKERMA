@@ -2,7 +2,8 @@ SIMKERMA.header('dashboard', { subtitle: 'Dashboard Insight' });
 
 const ui = SIMKERMA.ui, api = SIMKERMA.api;
 let DASH = null, charts = {};
-const PALET = ['#4f46e5', '#6366f1', '#0ea5e9', '#f59e0b', '#ef4444', '#10b981', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316', '#84cc16', '#06b6d4'];
+// Palet selaras tema Kemenkes: hijau Bakti Husada memimpin, dilengkapi emas & aksen pendukung.
+const PALET = ['#0a7c42', '#15a34a', '#2bb673', '#d9a40a', '#0ea5e9', '#14b8a6', '#84cc16', '#f59e0b', '#0369a1', '#ef4444', '#8b5cf6', '#ec4899'];
 const rupiahShort = n => {
   n = Number(n) || 0; const f = (x, s) => 'Rp ' + x.toLocaleString('id-ID', { maximumFractionDigits: 1 }) + s;
   return n >= 1e9 ? f(n / 1e9, ' M') : n >= 1e6 ? f(n / 1e6, ' jt') : n >= 1e3 ? f(Math.round(n / 1e3), ' rb') : ('Rp ' + n.toLocaleString('id-ID'));
@@ -104,8 +105,8 @@ function barChart(id, obj, opts) {
     data: {
       labels: disp, datasets: [{
         data: vals,
-        backgroundColor: opts.line ? 'rgba(79,70,229,.14)' : keys.map((_, i) => PALET[i % PALET.length]),
-        borderColor: '#4f46e5', borderWidth: opts.line ? 2 : 0, fill: !!opts.line, tension: .35,
+        backgroundColor: opts.line ? 'rgba(10,124,66,.14)' : keys.map((_, i) => PALET[i % PALET.length]),
+        borderColor: '#0a7c42', borderWidth: opts.line ? 2 : 0, fill: !!opts.line, tension: .35,
         borderRadius: 6, maxBarThickness: h ? 22 : 40
       }]
     },
