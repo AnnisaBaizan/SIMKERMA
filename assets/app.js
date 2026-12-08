@@ -68,8 +68,8 @@
   };
   // Tanjak songket "penuh" (kerucut bermotif emas di atas dasar hijau) — semirip tanjak asli, untuk welcome gate.
   S._tanjakArtSVG = function () {
-    var cone = 'M120 14 Q 186 70, 194 150 L 46 150 Q 54 70, 120 14 Z';
-    return '<svg viewBox="0 0 240 208" fill="none" aria-hidden="true">' +
+    var cone = 'M136 20 Q 226 64, 246 128 L 26 128 Q 46 64, 136 20 Z';
+    return '<svg viewBox="0 0 272 178" fill="none" aria-hidden="true">' +
       '<defs>' +
       '<linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#0a4529"/><stop offset="1" stop-color="#03170d"/></linearGradient>' +
@@ -94,38 +94,39 @@
       '<circle cx="10" cy="30" r="1"/><circle cx="30" cy="30" r="1"/></g>' +
       '</pattern>' +
       '<clipPath id="skCone"><path d="' + cone + '"/></clipPath>' +
-      '<clipPath id="skBand"><rect x="36" y="156" width="168" height="46" rx="12"/></clipPath>' +
+      '<clipPath id="skBand"><rect x="16" y="134" width="240" height="40" rx="12"/></clipPath>' +
       '</defs>' +
       // ---- KERUCUT ----
       '<g clip-path="url(#skCone)">' +
-      '<rect width="240" height="208" fill="url(#coneGrad)"/>' +
-      '<rect width="240" height="208" fill="url(#skTile)"/>' +
-      // deret pucuk rebung dekat alas
+      '<rect width="272" height="178" fill="url(#coneGrad)"/>' +
+      '<rect width="272" height="178" fill="url(#skTile)"/>' +
+      // deret pucuk rebung dekat alas (melebar)
       '<g fill="#f6dd7a" opacity=".92">' +
-      '<path d="M56 150 L64 134 L72 150 Z"/><path d="M88 150 L96 134 L104 150 Z"/>' +
-      '<path d="M120 150 L128 134 L136 150 Z"/><path d="M152 150 L160 134 L168 150 Z"/></g>' +
+      '<path d="M57 128 L66 114 L75 128 Z"/><path d="M92 128 L101 114 L110 128 Z"/>' +
+      '<path d="M127 128 L136 114 L145 128 Z"/><path d="M162 128 L171 114 L180 128 Z"/>' +
+      '<path d="M197 128 L206 114 L215 128 Z"/></g>' +
       // bintang besar (tampuk manggis) di pusat
       '<g fill="#f6dd7a">' +
-      '<rect x="100" y="70" width="40" height="40" rx="3"/>' +
-      '<rect x="100" y="70" width="40" height="40" rx="3" transform="rotate(45 120 90)"/></g>' +
-      '<rect x="109" y="79" width="22" height="22" transform="rotate(45 120 90)" fill="#073420"/>' +
-      '<rect x="113" y="83" width="14" height="14" transform="rotate(45 120 90)" fill="#f6dd7a"/>' +
-      '<circle cx="120" cy="90" r="4.5" fill="#073420"/><circle cx="120" cy="90" r="2" fill="#f6dd7a"/>' +
+      '<rect x="114" y="58" width="44" height="44" rx="3"/>' +
+      '<rect x="114" y="58" width="44" height="44" rx="3" transform="rotate(45 136 80)"/></g>' +
+      '<rect x="124" y="68" width="24" height="24" transform="rotate(45 136 80)" fill="#073420"/>' +
+      '<rect x="128" y="72" width="16" height="16" transform="rotate(45 136 80)" fill="#f6dd7a"/>' +
+      '<circle cx="136" cy="80" r="5" fill="#073420"/><circle cx="136" cy="80" r="2.2" fill="#f6dd7a"/>' +
       '</g>' +
       // ---- PITA / BAND ----
       '<g clip-path="url(#skBand)">' +
-      '<rect width="240" height="208" fill="url(#bandGrad)"/>' +
-      '<rect width="240" height="208" fill="url(#skTile)"/>' +
+      '<rect width="272" height="178" fill="url(#bandGrad)"/>' +
+      '<rect width="272" height="178" fill="url(#skTile)"/>' +
       // motif pilin/kunci di tengah band
       '<g fill="none" stroke="#f6dd7a" stroke-width="2.4">' +
-      '<rect x="110" y="169" width="20" height="20"/><rect x="115" y="174" width="10" height="10"/></g>' +
-      '<rect x="117.5" y="176.5" width="5" height="5" fill="#f6dd7a"/>' +
+      '<rect x="126" y="143" width="20" height="20"/><rect x="131" y="148" width="10" height="10"/></g>' +
+      '<rect x="133.5" y="150.5" width="5" height="5" fill="#f6dd7a"/>' +
       '</g>' +
       // ---- PIPING EMAS (garis tepi ganda) ----
       '<path d="' + cone + '" stroke="#f6dd7a" stroke-width="3" stroke-linejoin="round"/>' +
       '<path d="' + cone + '" stroke="#b8860b" stroke-width="1" stroke-linejoin="round" opacity=".6"/>' +
-      '<rect x="36" y="156" width="168" height="46" rx="12" stroke="#f6dd7a" stroke-width="3"/>' +
-      '<rect x="40" y="160" width="160" height="38" rx="9" stroke="#b8860b" stroke-width="1" opacity=".55"/>' +
+      '<rect x="16" y="134" width="240" height="40" rx="12" stroke="#f6dd7a" stroke-width="3"/>' +
+      '<rect x="20" y="138" width="232" height="32" rx="9" stroke="#b8860b" stroke-width="1" opacity=".55"/>' +
       '</svg>';
   };
   S.header = function (active, opts) {
