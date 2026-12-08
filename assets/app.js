@@ -60,6 +60,12 @@
       '<path d="M20 9.5h8v10.5h10.5v8H28V38.5h-8V28H9.5v-8H20z" fill="#fff"/>' +
       '<circle cx="24" cy="24" r="3.3" fill="#d9a40a"/></svg>';
   };
+  // Siluet tanjak (destar khas Palembang) — motif identitas "Si Tanjak". Warna via currentColor.
+  S._tanjakSVG = function () {
+    return '<svg viewBox="0 0 120 92" fill="currentColor" aria-hidden="true">' +
+      '<path d="M10 72 C 12 46, 34 30, 58 30 C 72 30, 92 20, 100 8 C 104 16, 102 30, 92 40 C 104 44, 110 56, 110 72 C 84 62, 36 62, 10 72 Z"/>' +
+      '<path d="M10 74 C 36 68, 84 68, 110 74 L 110 80 C 84 70, 36 70, 10 80 Z"/></svg>';
+  };
   S.header = function (active, opts) {
     opts = opts || {};
     var host = document.getElementById('appbar');
@@ -68,6 +74,7 @@
       return '<a class="navlink' + (n.k === active ? ' active' : '') + '" href="' + n.href + '">' + n.label + '</a>';
     }).join('');
     host.innerHTML =
+      '<div class="tanjak-wm" aria-hidden="true">' + S._tanjakSVG() + '</div>' +
       '<div class="wrap bar">' +
       '<div class="brand">' +
       '<span class="logo"><img src="logo.png" alt="Logo Kemenkes" ' +
@@ -101,7 +108,7 @@
   S.overlay = function (on, text) {
     if (!_ov) {
       _ov = document.createElement('div'); _ov.className = 'overlay';
-      _ov.innerHTML = '<div class="spinner-lg"></div><div class="ovtext"></div><div class="ovsub">Mohon tunggu, jangan tutup halaman.</div>';
+      _ov.innerHTML = '<div class="ov-tanjak">' + S._tanjakSVG() + '</div><div class="spinner-lg"></div><div class="ovtext"></div><div class="ovsub">Mohon tunggu, jangan tutup halaman.</div>';
       document.body.appendChild(_ov);
     }
     if (text) _ov.querySelector('.ovtext').textContent = text;
@@ -322,6 +329,32 @@
       ' · e-sitanjak.poltekkespalembang.ac.id</div>';
     document.body.appendChild(f);
   };
+  // ---- Welcome gate (sambutan berbentuk tanjak sebelum masuk Dashboard) ----
+  // Muncul sekali per sesi: pengunjung membaca definisi singkat lalu klik "Masuk".
+  S.welcome = function (opts) {
+    opts = opts || {};
+    try { if (!opts.force && sessionStorage.getItem('sitanjak_welcome') === '1') return; } catch (e) { }
+    if (document.getElementById('siWelcome')) return;
+    var el = document.createElement('div');
+    el.id = 'siWelcome';
+    el.innerHTML =
+      '<div class="sw-card">' +
+      '<div class="sw-tanjak">' + S._tanjakSVG() + '</div>' +
+      '<div class="sw-logo"><img src="logo.png" alt="Logo Poltekkes Kemenkes Palembang" onerror="this.style.display=\'none\'"></div>' +
+      '<h1>Si Tanjak</h1>' +
+      '<p class="sw-tag">Sistem Informasi Pemantauan Jejaring Kerja Sama</p>' +
+      '<p class="sw-desc">Si Tanjak membantu <b>Poltekkes Kemenkes Palembang</b> memantau seluruh jejaring kerja sama — memantau masa berlaku <b>MoU, PKS, dan Addendum</b>, mengingatkan kerja sama yang akan berakhir, serta menyajikan ringkasan kemitraan secara menyeluruh.</p>' +
+      '<button class="btn primary sw-enter">Masuk Dashboard <i class="fa-solid fa-arrow-right"></i></button>' +
+      '<p class="sw-foot">Poltekkes Kemenkes Palembang · e-sitanjak.poltekkespalembang.ac.id</p>' +
+      '</div>';
+    document.body.appendChild(el);
+    var done = function () {
+      try { sessionStorage.setItem('sitanjak_welcome', '1'); } catch (e) { }
+      el.classList.add('out'); setTimeout(function () { if (el.parentNode) el.remove(); }, 260);
+    };
+    el.querySelector('.sw-enter').onclick = done;
+  };
+
   function _boot() { S.aduan.mount(); S.footer(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _boot);
   else _boot();

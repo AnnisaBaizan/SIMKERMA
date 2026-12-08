@@ -1,4 +1,5 @@
 SIMKERMA.header('dashboard', { subtitle: 'Dashboard Insight' });
+SIMKERMA.welcome();   // sambutan berbentuk tanjak + definisi singkat sebelum masuk dashboard
 
 const ui = SIMKERMA.ui, api = SIMKERMA.api;
 let DASH = null, charts = {};

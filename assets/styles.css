@@ -1562,3 +1562,31 @@ mark {
 #sitanjakFoot .foot-logo img{height:26px;width:auto;display:block}
 #sitanjakFoot .foot-logo svg{width:22px;height:22px}
 #sitanjakFoot .foot-sub{font-size:11.5px;margin-top:6px;letter-spacing:.01em}
+
+/* ===== Motif tanjak (destar Palembang) — identitas Si Tanjak ===== */
+#appbar{overflow:hidden}
+#appbar .wrap.bar{position:relative;z-index:1}
+#appbar .tanjak-wm{position:absolute;right:26px;top:50%;width:184px;transform:translateY(-50%) rotate(-5deg);color:var(--gold);opacity:.12;pointer-events:none;z-index:0;line-height:0}
+#appbar .tanjak-wm svg{width:100%;height:auto;display:block}
+@media(max-width:820px){#appbar .tanjak-wm{display:none}}
+/* elemen tanjak di overlay proses */
+.overlay .ov-tanjak{width:74px;color:var(--gold);margin:0 auto 14px;line-height:0;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.overlay .ov-tanjak svg{width:100%;height:auto;display:block}
+
+/* ===== Welcome gate (sambutan tanjak sebelum Dashboard) ===== */
+#siWelcome{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:radial-gradient(120% 120% at 0 0,rgba(217,164,10,.20),transparent 46%),linear-gradient(130deg,#06331e,#0a4a2b 55%,#0b5e37);
+  animation:fade .25s ease}
+#siWelcome.out{opacity:0;transition:opacity .26s ease}
+#siWelcome .sw-card{position:relative;max-width:470px;width:100%;background:rgba(255,255,255,.98);border-radius:22px;
+  padding:34px 30px 26px;text-align:center;box-shadow:var(--shadow-lg);border-top:4px solid var(--gold);animation:pop .3s ease}
+#siWelcome .sw-tanjak{width:88px;color:var(--gold);margin:0 auto 4px;line-height:0;filter:drop-shadow(0 5px 12px rgba(217,164,10,.4))}
+#siWelcome .sw-tanjak svg{width:100%;height:auto;display:block}
+#siWelcome .sw-logo{height:32px;margin:6px 0 2px}
+#siWelcome .sw-logo img{height:32px;width:auto;display:inline-block}
+#siWelcome h1{margin:10px 0 2px;font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+#siWelcome .sw-tag{margin:0 0 16px;font-size:13px;font-weight:600;color:var(--accent-d)}
+#siWelcome .sw-desc{margin:0 auto 22px;font-size:14px;line-height:1.65;color:#4b5a51;max-width:390px}
+#siWelcome .sw-desc b{color:var(--ink)}
+#siWelcome .sw-enter{width:100%;justify-content:center;padding:14px;font-size:15px;border-radius:12px}
+#siWelcome .sw-foot{margin:14px 0 0;font-size:11px;color:var(--muted)}
