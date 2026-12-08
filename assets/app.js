@@ -66,23 +66,67 @@
       '<path d="M110 20 Q 158 68, 176 130 L 44 130 Q 62 68, 110 20 Z"/>' +
       '<rect x="30" y="136" width="160" height="40" rx="12"/></svg>';
   };
-  // Tanjak line-art songket (gaya partisi tembus pandang) — untuk welcome gate.
+  // Tanjak songket "penuh" (kerucut bermotif emas di atas dasar hijau) — semirip tanjak asli, untuk welcome gate.
   S._tanjakArtSVG = function () {
-    return '<svg viewBox="0 0 220 200" fill="none" aria-hidden="true">' +
+    var cone = 'M120 14 Q 186 70, 194 150 L 46 150 Q 54 70, 120 14 Z';
+    return '<svg viewBox="0 0 240 208" fill="none" aria-hidden="true">' +
       '<defs>' +
-      '<pattern id="skTile" width="30" height="30" patternUnits="userSpaceOnUse">' +
-      '<g stroke="#e9c044" stroke-width="1.1" fill="none"><rect x="9" y="9" width="12" height="12"/>' +
-      '<rect x="9" y="9" width="12" height="12" transform="rotate(45 15 15)"/></g>' +
-      '<circle cx="15" cy="15" r="1.5" fill="#e9c044"/><circle cx="0" cy="0" r="1.2" fill="#e9c044"/>' +
-      '<circle cx="30" cy="0" r="1.2" fill="#e9c044"/><circle cx="0" cy="30" r="1.2" fill="#e9c044"/>' +
-      '<circle cx="30" cy="30" r="1.2" fill="#e9c044"/></pattern>' +
-      '<clipPath id="skCone"><path d="M110 22 Q 158 70, 176 132 L 44 132 Q 62 70, 110 22 Z"/></clipPath>' +
-      '<clipPath id="skBand"><rect x="30" y="138" width="160" height="40" rx="12"/></clipPath>' +
+      '<linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#0a4529"/><stop offset="1" stop-color="#03170d"/></linearGradient>' +
+      '<linearGradient id="bandGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#08351f"/><stop offset="1" stop-color="#02120a"/></linearGradient>' +
+      // Ubin songket: bintang-pecah 8 di pusat + belah ketupat di tepi + taburan titik emas
+      '<pattern id="skTile" width="40" height="40" patternUnits="userSpaceOnUse">' +
+      '<g fill="#e9c044">' +
+      '<rect x="11.5" y="11.5" width="17" height="17" rx="1.5"/>' +
+      '<rect x="11.5" y="11.5" width="17" height="17" rx="1.5" transform="rotate(45 20 20)"/></g>' +
+      '<rect x="16" y="16" width="8" height="8" transform="rotate(45 20 20)" fill="#073420"/>' +
+      '<circle cx="20" cy="20" r="1.8" fill="#f6dd7a"/>' +
+      '<g fill="#e9c044">' +
+      '<rect x="17" y="-3" width="6" height="6" transform="rotate(45 20 0)"/>' +
+      '<rect x="17" y="37" width="6" height="6" transform="rotate(45 20 40)"/>' +
+      '<rect x="-3" y="17" width="6" height="6" transform="rotate(45 0 20)"/>' +
+      '<rect x="37" y="17" width="6" height="6" transform="rotate(45 40 20)"/></g>' +
+      '<g fill="#d9a40a">' +
+      '<circle cx="0" cy="0" r="1.7"/><circle cx="40" cy="0" r="1.7"/>' +
+      '<circle cx="0" cy="40" r="1.7"/><circle cx="40" cy="40" r="1.7"/>' +
+      '<circle cx="10" cy="10" r="1"/><circle cx="30" cy="10" r="1"/>' +
+      '<circle cx="10" cy="30" r="1"/><circle cx="30" cy="30" r="1"/></g>' +
+      '</pattern>' +
+      '<clipPath id="skCone"><path d="' + cone + '"/></clipPath>' +
+      '<clipPath id="skBand"><rect x="36" y="156" width="168" height="46" rx="12"/></clipPath>' +
       '</defs>' +
-      '<g clip-path="url(#skCone)" opacity=".92"><rect width="220" height="200" fill="url(#skTile)"/></g>' +
-      '<g clip-path="url(#skBand)" opacity=".92"><rect width="220" height="200" fill="url(#skTile)"/></g>' +
-      '<path d="M110 22 Q 158 70, 176 132 L 44 132 Q 62 70, 110 22 Z" stroke="#f0cf5e" stroke-width="2.6" stroke-linejoin="round"/>' +
-      '<rect x="30" y="138" width="160" height="40" rx="12" stroke="#f0cf5e" stroke-width="2.6"/></svg>';
+      // ---- KERUCUT ----
+      '<g clip-path="url(#skCone)">' +
+      '<rect width="240" height="208" fill="url(#coneGrad)"/>' +
+      '<rect width="240" height="208" fill="url(#skTile)"/>' +
+      // deret pucuk rebung dekat alas
+      '<g fill="#f6dd7a" opacity=".92">' +
+      '<path d="M56 150 L64 134 L72 150 Z"/><path d="M88 150 L96 134 L104 150 Z"/>' +
+      '<path d="M120 150 L128 134 L136 150 Z"/><path d="M152 150 L160 134 L168 150 Z"/></g>' +
+      // bintang besar (tampuk manggis) di pusat
+      '<g fill="#f6dd7a">' +
+      '<rect x="100" y="70" width="40" height="40" rx="3"/>' +
+      '<rect x="100" y="70" width="40" height="40" rx="3" transform="rotate(45 120 90)"/></g>' +
+      '<rect x="109" y="79" width="22" height="22" transform="rotate(45 120 90)" fill="#073420"/>' +
+      '<rect x="113" y="83" width="14" height="14" transform="rotate(45 120 90)" fill="#f6dd7a"/>' +
+      '<circle cx="120" cy="90" r="4.5" fill="#073420"/><circle cx="120" cy="90" r="2" fill="#f6dd7a"/>' +
+      '</g>' +
+      // ---- PITA / BAND ----
+      '<g clip-path="url(#skBand)">' +
+      '<rect width="240" height="208" fill="url(#bandGrad)"/>' +
+      '<rect width="240" height="208" fill="url(#skTile)"/>' +
+      // motif pilin/kunci di tengah band
+      '<g fill="none" stroke="#f6dd7a" stroke-width="2.4">' +
+      '<rect x="110" y="169" width="20" height="20"/><rect x="115" y="174" width="10" height="10"/></g>' +
+      '<rect x="117.5" y="176.5" width="5" height="5" fill="#f6dd7a"/>' +
+      '</g>' +
+      // ---- PIPING EMAS (garis tepi ganda) ----
+      '<path d="' + cone + '" stroke="#f6dd7a" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="' + cone + '" stroke="#b8860b" stroke-width="1" stroke-linejoin="round" opacity=".6"/>' +
+      '<rect x="36" y="156" width="168" height="46" rx="12" stroke="#f6dd7a" stroke-width="3"/>' +
+      '<rect x="40" y="160" width="160" height="38" rx="9" stroke="#b8860b" stroke-width="1" opacity=".55"/>' +
+      '</svg>';
   };
   S.header = function (active, opts) {
     opts = opts || {};
