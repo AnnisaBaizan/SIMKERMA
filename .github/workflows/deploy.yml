@@ -1,0 +1,49 @@
+name: Deploy Si Tanjak
+
+# Tiap push ke main → build statis di runner GitHub → kirim dist/ ke server via SSH.
+# Perubahan yang hanya menyentuh dokumentasi tidak perlu deploy ulang.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
+  workflow_dispatch: {}   # bisa juga dijalankan manual dari tab Actions
+
+concurrency:
+  group: deploy-sitanjak
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Pasang Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build (inject env ke dist/)
+        env:
+          GAS_URL: ${{ secrets.GAS_URL }}
+          BUG_URL: ${{ secrets.BUG_URL }}
+          RATING_URL: ${{ secrets.RATING_URL }}
+          RATING_OVERRIDE_PASSWORD: ${{ secrets.RATING_OVERRIDE_PASSWORD }}
+        run: node build.js
+
+      - name: Kirim dist/ ke server (rsync via SSH)
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            dist/ "$SERVER_USER@$SERVER_HOST:/var/www/sitanjak/"
