@@ -1573,20 +1573,19 @@ mark {
 .overlay .ov-tanjak{width:74px;color:var(--gold);margin:0 auto 14px;line-height:0;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 .overlay .ov-tanjak svg{width:100%;height:auto;display:block}
 
-/* ===== Welcome gate (sambutan tanjak sebelum Dashboard) ===== */
-#siWelcome{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;padding:22px;
-  background:radial-gradient(120% 120% at 0 0,rgba(217,164,10,.20),transparent 46%),linear-gradient(130deg,#06331e,#0a4a2b 55%,#0b5e37);
-  animation:fade .25s ease}
-#siWelcome.out{opacity:0;transition:opacity .26s ease}
-#siWelcome .sw-card{position:relative;max-width:470px;width:100%;background:rgba(255,255,255,.98);border-radius:22px;
-  padding:34px 30px 26px;text-align:center;box-shadow:var(--shadow-lg);border-top:4px solid var(--gold);animation:pop .3s ease}
-#siWelcome .sw-tanjak{width:88px;color:var(--gold);margin:0 auto 4px;line-height:0;filter:drop-shadow(0 5px 12px rgba(217,164,10,.4))}
+/* ===== Welcome gate (partisi tanjak tembus pandang, line-art songket) ===== */
+#siWelcome{position:fixed;inset:0;z-index:1500;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;
+  background:radial-gradient(120% 120% at 0 0,rgba(217,164,10,.22),transparent 48%),linear-gradient(130deg,rgba(6,51,30,.90),rgba(10,74,43,.88) 55%,rgba(11,94,55,.86));
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:fade .28s ease}
+#siWelcome.out{opacity:0;transition:opacity .28s ease}
+#siWelcome .sw-tanjak{width:min(200px,54vw);margin:0 auto 10px;line-height:0;animation:pop .35s ease;filter:drop-shadow(0 6px 16px rgba(217,164,10,.35))}
 #siWelcome .sw-tanjak svg{width:100%;height:auto;display:block}
-#siWelcome .sw-logo{height:32px;margin:6px 0 2px}
-#siWelcome .sw-logo img{height:32px;width:auto;display:inline-block}
-#siWelcome h1{margin:10px 0 2px;font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
-#siWelcome .sw-tag{margin:0 0 16px;font-size:13px;font-weight:600;color:var(--accent-d)}
-#siWelcome .sw-desc{margin:0 auto 22px;font-size:14px;line-height:1.65;color:#4b5a51;max-width:390px}
-#siWelcome .sw-desc b{color:var(--ink)}
-#siWelcome .sw-enter{width:100%;justify-content:center;padding:14px;font-size:15px;border-radius:12px}
-#siWelcome .sw-foot{margin:14px 0 0;font-size:11px;color:var(--muted)}
+#siWelcome h1{margin:6px 0 2px;font-size:34px;font-weight:800;color:#fff;letter-spacing:-.01em}
+#siWelcome .sw-tag{margin:0;font-size:12.5px;font-weight:700;color:#f0cf5e;letter-spacing:.08em;text-transform:uppercase}
+#siWelcome .sw-rule{width:54px;height:2px;background:#f0cf5e;opacity:.7;margin:14px auto 16px;border-radius:2px}
+#siWelcome .sw-desc{margin:0 auto 26px;font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.88);max-width:430px}
+#siWelcome .sw-desc b{color:#fff}
+#siWelcome .sw-enter{display:inline-flex;align-items:center;gap:9px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:14px 30px;border-radius:999px;border:0;background:linear-gradient(135deg,#f0cf5e,#d9a40a);color:#06331e;box-shadow:0 8px 22px rgba(217,164,10,.4);transition:transform .15s ease,box-shadow .15s ease}
+#siWelcome .sw-enter:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(217,164,10,.5)}
+#siWelcome .sw-foot{margin:18px 0 0;font-size:11.5px;color:rgba(255,255,255,.6)}
+@media(max-width:520px){#siWelcome h1{font-size:28px}#siWelcome .sw-tag{font-size:11px}}

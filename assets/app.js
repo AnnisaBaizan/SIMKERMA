@@ -60,11 +60,29 @@
       '<path d="M20 9.5h8v10.5h10.5v8H28V38.5h-8V28H9.5v-8H20z" fill="#fff"/>' +
       '<circle cx="24" cy="24" r="3.3" fill="#d9a40a"/></svg>';
   };
-  // Siluet tanjak (destar khas Palembang) — motif identitas "Si Tanjak". Warna via currentColor.
+  // Siluet tanjak (destar khas Palembang: kerucut + pita) — solid, untuk watermark & overlay kecil.
   S._tanjakSVG = function () {
-    return '<svg viewBox="0 0 120 92" fill="currentColor" aria-hidden="true">' +
-      '<path d="M10 72 C 12 46, 34 30, 58 30 C 72 30, 92 20, 100 8 C 104 16, 102 30, 92 40 C 104 44, 110 56, 110 72 C 84 62, 36 62, 10 72 Z"/>' +
-      '<path d="M10 74 C 36 68, 84 68, 110 74 L 110 80 C 84 70, 36 70, 10 80 Z"/></svg>';
+    return '<svg viewBox="0 0 220 196" fill="currentColor" aria-hidden="true">' +
+      '<path d="M110 20 Q 158 68, 176 130 L 44 130 Q 62 68, 110 20 Z"/>' +
+      '<rect x="30" y="136" width="160" height="40" rx="12"/></svg>';
+  };
+  // Tanjak line-art songket (gaya partisi tembus pandang) — untuk welcome gate.
+  S._tanjakArtSVG = function () {
+    return '<svg viewBox="0 0 220 200" fill="none" aria-hidden="true">' +
+      '<defs>' +
+      '<pattern id="skTile" width="30" height="30" patternUnits="userSpaceOnUse">' +
+      '<g stroke="#e9c044" stroke-width="1.1" fill="none"><rect x="9" y="9" width="12" height="12"/>' +
+      '<rect x="9" y="9" width="12" height="12" transform="rotate(45 15 15)"/></g>' +
+      '<circle cx="15" cy="15" r="1.5" fill="#e9c044"/><circle cx="0" cy="0" r="1.2" fill="#e9c044"/>' +
+      '<circle cx="30" cy="0" r="1.2" fill="#e9c044"/><circle cx="0" cy="30" r="1.2" fill="#e9c044"/>' +
+      '<circle cx="30" cy="30" r="1.2" fill="#e9c044"/></pattern>' +
+      '<clipPath id="skCone"><path d="M110 22 Q 158 70, 176 132 L 44 132 Q 62 70, 110 22 Z"/></clipPath>' +
+      '<clipPath id="skBand"><rect x="30" y="138" width="160" height="40" rx="12"/></clipPath>' +
+      '</defs>' +
+      '<g clip-path="url(#skCone)" opacity=".92"><rect width="220" height="200" fill="url(#skTile)"/></g>' +
+      '<g clip-path="url(#skBand)" opacity=".92"><rect width="220" height="200" fill="url(#skTile)"/></g>' +
+      '<path d="M110 22 Q 158 70, 176 132 L 44 132 Q 62 70, 110 22 Z" stroke="#f0cf5e" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<rect x="30" y="138" width="160" height="40" rx="12" stroke="#f0cf5e" stroke-width="2.6"/></svg>';
   };
   S.header = function (active, opts) {
     opts = opts || {};
@@ -338,15 +356,13 @@
     var el = document.createElement('div');
     el.id = 'siWelcome';
     el.innerHTML =
-      '<div class="sw-card">' +
-      '<div class="sw-tanjak">' + S._tanjakSVG() + '</div>' +
-      '<div class="sw-logo"><img src="logo.png" alt="Logo Poltekkes Kemenkes Palembang" onerror="this.style.display=\'none\'"></div>' +
+      '<div class="sw-tanjak">' + S._tanjakArtSVG() + '</div>' +
       '<h1>Si Tanjak</h1>' +
       '<p class="sw-tag">Sistem Informasi Pemantauan Jejaring Kerja Sama</p>' +
-      '<p class="sw-desc">Si Tanjak membantu <b>Poltekkes Kemenkes Palembang</b> memantau seluruh jejaring kerja sama — memantau masa berlaku <b>MoU, PKS, dan Addendum</b>, mengingatkan kerja sama yang akan berakhir, serta menyajikan ringkasan kemitraan secara menyeluruh.</p>' +
-      '<button class="btn primary sw-enter">Masuk Dashboard <i class="fa-solid fa-arrow-right"></i></button>' +
-      '<p class="sw-foot">Poltekkes Kemenkes Palembang · e-sitanjak.poltekkespalembang.ac.id</p>' +
-      '</div>';
+      '<div class="sw-rule"></div>' +
+      '<p class="sw-desc">Si Tanjak membantu <b>Poltekkes Kemenkes Palembang</b> memantau seluruh jejaring kerja sama — masa berlaku <b>MoU, PKS, &amp; Addendum</b>, mengingatkan kerja sama yang akan berakhir, serta menyajikan ringkasan kemitraan secara menyeluruh.</p>' +
+      '<button class="sw-enter">Masuk Dashboard <i class="fa-solid fa-arrow-right"></i></button>' +
+      '<p class="sw-foot">Poltekkes Kemenkes Palembang · e-sitanjak.poltekkespalembang.ac.id</p>';
     document.body.appendChild(el);
     var done = function () {
       try { sessionStorage.setItem('sitanjak_welcome', '1'); } catch (e) { }
